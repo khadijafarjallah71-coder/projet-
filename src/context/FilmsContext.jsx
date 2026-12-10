@@ -1,8 +1,6 @@
-/**
- * ⚠️ IMPLÉMENTATION LOCALE DE DÉMONSTRATION — NE PAS COPIER dans le projet principal.
- * Le projet de l'étudiant 1 possède son propre FilmsContext.jsx, qui respecte le même contrat :
- *   FilmsProvider, useFilms() → { films, loading, error, refreshFilms }
- */
+/* Le fichier FilmsContext.jsx permet de centraliser la gestion des films et de 
+ les données entre les différents composants de
+ l'application grâce à la Context API de React*/
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { getFilms } from '../services/filmsApi';
 
@@ -13,7 +11,7 @@ export function FilmsProvider({ children }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  /** Recharge la liste depuis l'API. Retourne une Promise résolue avec les films. */
+  
   const refreshFilms = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -29,7 +27,7 @@ export function FilmsProvider({ children }) {
     }
   }, []);
 
-  // Chargement initial (l'état n'est modifié que dans les callbacks de la Promise).
+  
   useEffect(() => {
     let active = true;
     getFilms()
@@ -55,7 +53,7 @@ export function FilmsProvider({ children }) {
   return <FilmsContext.Provider value={value}>{children}</FilmsContext.Provider>;
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
+
 export function useFilms() {
   const context = useContext(FilmsContext);
   if (!context) {
