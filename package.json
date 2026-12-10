@@ -1,7 +1,8 @@
 {
-  "name": "cinetheque-gestion-films",
+  "name": "cinetheque-gestion-films-crud",
   "private": true,
   "version": "1.0.0",
+  "description": "Partie 2 — module de gestion des films (ajout, modification, suppression) et application de démonstration",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -13,3 +13,6 @@ dist-ssr
 
 # Configuration locale de l’éditeur / outils
 .claude/
+.claude/
+.DS_Store
+*.log

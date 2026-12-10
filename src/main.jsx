@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import { FilmsProvider } from './context/FilmsContext';
 import './styles/global.css';
+import './demo/demo.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
