@@ -171,3 +171,4 @@ Classes CSS disponibles pour garder un style cohérent : `btn btn-primary`, `btn
   « Film introuvable » si l'ID n'existe pas.
 - 404 : « Page introuvable » + retour à l'accueil.
 - Design responsive (ordinateur, tablette, téléphone), animations légères, respect de `prefers-reduced-motion`.
+# Partie 2 — Gestion des films (CRUD)

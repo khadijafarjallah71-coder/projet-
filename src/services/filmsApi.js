@@ -4,6 +4,12 @@
  * L'URL est configurable via la variable d'environnement VITE_API_URL.
  * Les noms de champs envoyés/reçus restent ceux de l'API :
  * id, titre, realisateur, genre, annee, duree, note, affiche.
+ * ⚠️ IMPLÉMENTATION LOCALE DE DÉMONSTRATION — NE PAS COPIER dans le projet principal.
+ * Le projet de l'étudiant 1 possède son propre filmsApi.js qui exporte les mêmes fonctions :
+ *   getFilms(), getFilmById(id), createFilm(film), updateFilm(id, film), deleteFilm(id)
+ *
+ * Fetch API uniquement. URL configurable via VITE_API_URL.
+ * L'API fournie (json-server) expose les films sur /movies.
  */
 const DEFAULT_API_URL = 'http://localhost:3000/movies';
 
@@ -12,6 +18,7 @@ const API_URL = (import.meta.env.VITE_API_URL || DEFAULT_API_URL).replace(/\/+$/
 const JSON_HEADERS = { 'Content-Type': 'application/json', Accept: 'application/json' };
 
 /** Crée une erreur enrichie (status HTTP + détails renvoyés par l'API). */
+/** Erreur enrichie : message lisible, status HTTP (0 = API injoignable), details (corps de la réponse). */
 function createApiError(message, status = 0, details = null) {
   const error = new Error(message);
   error.name = 'ApiError';

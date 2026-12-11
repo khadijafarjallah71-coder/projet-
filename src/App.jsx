@@ -1,23 +1,32 @@
-import { Route, Routes } from 'react-router-dom';
-import Layout from './components/Layout';
-import HomePage from './pages/HomePage';
-import FilmsPage from './pages/FilmsPage';
-import FilmDetailsPage from './pages/FilmDetailsPage';
-import NotFoundPage from './pages/NotFoundPage';
+import { Link, Navigate, Route, Routes } from 'react-router-dom';
+import DemoLayout from './demo/DemoLayout';
+import DemoFilmsPage from './demo/DemoFilmsPage';
+import DemoFilmDetailsPage from './demo/DemoFilmDetailsPage';
 import { AddFilmPage, EditFilmPage } from './features/film-management';
+
+function DemoNotFound() {
+  return (
+    <section className="demo-page">
+      <div className="fm-state">
+        <h1 className="demo-title-sm">Page introuvable</h1>
+        <Link to="/films" className="fm-btn fm-btn--primary">
+          Retour à la liste
+        </Link>
+      </div>
+    </section>
+  );
+}
 
 export default function App() {
   return (
     <Routes>
-      <Route element={<Layout />}>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/films" element={<FilmsPage />} />
-        {/* Routes du module de l'étudiant 2 (déclarées avant /films/:id par lisibilité ;
-            React Router donne de toute façon la priorité aux segments statiques). */}
+      <Route element={<DemoLayout />}>
+        <Route path="/" element={<Navigate to="/films" replace />} />
+        <Route path="/films" element={<DemoFilmsPage />} />
         <Route path="/films/ajouter" element={<AddFilmPage />} />
         <Route path="/films/modifier/:id" element={<EditFilmPage />} />
-        <Route path="/films/:id" element={<FilmDetailsPage />} />
-        <Route path="*" element={<NotFoundPage />} />
+        <Route path="/films/:id" element={<DemoFilmDetailsPage />} />
+        <Route path="*" element={<DemoNotFound />} />
       </Route>
     </Routes>
   );
